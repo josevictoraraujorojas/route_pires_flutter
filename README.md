@@ -1,4 +1,48 @@
-# Route Pires Flutter
+# Route Pires — Aplicativo Flutter
+
+Projeto acadêmico do Instituto Federal Goiano — Campus Urutaí. Aplicativo para passageiros e mototaxistas, integrado à API REST Route Pires.
+
+## Funcionalidades
+
+Cadastro e autenticação, perfis, disponibilidade de motoristas, busca por proximidade, solicitação de corrida ou frete, acompanhamento, histórico, chat e notificações. A forma de pagamento é informativa; não há processamento de cobranças.
+
+## Tecnologias e organização
+
+Flutter (Dart SDK ^3.13.0), Provider, Dio, Google Navigation SDK, geolocalização, Firebase Cloud Messaging e Flutter Secure Storage. A organização segue MVVM:
+
+| Diretório | Responsabilidade |
+|---|---|
+| lib/views | Telas e interação |
+| lib/viewmodel | Estado e lógica de apresentação |
+| lib/model | Modelos |
+| lib/repositories | Acesso aos dados |
+| lib/services | Serviços e integrações |
+| lib/config | Configuração da API e infraestrutura |
+
+## Preparação do ambiente
+
+1. Instale Flutter com Dart compatível com pubspec.yaml, Android Studio/SDK e JDK 17 para Android (API mínima 24).
+2. Execute `flutter doctor` e `flutter pub get`.
+3. Inicie a [API RoutePires](https://github.com/josevictoraraujorojas/RoutePires/tree/master), preferencialmente com o emulador Firestore para avaliação.
+4. Configure a chave Google Maps em `android/local.properties` (preserve as propriedades de SDK existentes) e o arquivo `android/app/google-services.json` do aplicativo Firebase Android com package name `com.example.route_pires_flutter`. Use um projeto autorizado e chave Maps restrita.
+5. O arquivo `.env.example` é uma referência. O Flutter não lê .env automaticamente: os valores de compilação são fornecidos por `--dart-define` ou `--dart-define-from-file`. Nunca coloque uma chave privada de conta de serviço no Flutter.
+
+### Executar no Android
+
+Com a API no perfil emulator (porta 8085):
+
+```powershell
+flutter pub get
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8085
+```
+
+Com a API no perfil local, use porta 8080. Em aparelho físico, use o IP do computador na rede local e permita a conexão no firewall. HTTP local é permitido somente no debug Android.
+
+### Configurações opcionais de notificações
+
+Para Web e outras plataformas, os valores FIREBASE_API_KEY, FIREBASE_APP_ID, FIREBASE_MESSAGING_SENDER_ID e FIREBASE_PROJECT_ID são necessários para inicializar o Firebase. FCM_VAPID_KEY é usado para Web; os demais valores opcionais estão no exemplo. Para fornecê-los, copie o modelo para um arquivo local `.env`, remova comentários se necessário, preencha os valores e use `--dart-define-from-file=.env` no comando Flutter. Essas configurações são públicas no aplicativo compilado; não inclua segredos de servidor. O Android usa google-services.json.
+
+## Referência técnica e execução
 
 Cliente Flutter da API Route Pires. Login, cadastro, corridas e perfis existem para passageiro e mototaxista.
 
@@ -51,7 +95,7 @@ a espera progressiva respeita `Retry-After`, inclusive nos resumos.
 O histórico carrega dez registros por modalidade, combina por data/ID e
 exibe dez por página. O botão para carregar mais usa o último ID exibido como
 cursor comum; não há polling do histórico. Consulte os payloads e requisitos
-da API em [firebase-consumo.md](https://github.com/josevictoraraujorojas/RoutePires/blob/develop/docs/firebase-consumo.md).
+da API em [firebase-consumo.md](https://github.com/josevictoraraujorojas/RoutePires/blob/master/docs/firebase-consumo.md).
 
 ## Publicar Flutter Web em `/app/`
 
