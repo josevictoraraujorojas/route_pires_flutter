@@ -51,3 +51,8 @@ android/local.properties
 
 # Configuração local por aplicativo/plataforma Firebase.
 config/firebase.*.json
+
+# Configurações locais de compilação
+.env
+.env.*
+!.env.example
